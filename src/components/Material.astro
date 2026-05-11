@@ -1,0 +1,118 @@
+<section id="material" class="py-32 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+        <div>
+            <div class="text-sm uppercase tracking-[0.3em] text-stone-400 mb-4">
+                Material Innovation
+            </div>
+
+            <h2 class="text-4xl md:text-6xl font-semibold leading-tight">
+                Nature's Waste. Timeless Grace. Built with integrity.
+            </h2>
+
+            <p class="mt-8 text-stone-300 leading-relaxed text-lg">
+                Our material philosophy transforms discarded mature coconut water into high-performance bioleather. By marrying biotechnology with traditional craftsmanship, we create a durable, circular alternative that honors the earth without compromising on premium quality.
+            </p>
+
+            <div class="mt-10 grid sm:grid-cols-2 gap-6">
+                {
+                    [
+                        "Coconut Waste Valorization",
+                        "Microbial Fiber Strength",
+                        "100% Bio-based Process",
+                        "Authentic Vegan Patina",
+                    ].map((item) => (
+                        <div class="border border-white/10 rounded-3xl p-6 bg-white/[0.03] hover:bg-white/[0.06] transition duration-300">
+                            <div class="text-xl font-medium">{item}</div>
+                        </div>
+                    ))
+                }
+            </div>
+
+            <div class="relative mt-12 overflow-visible min-h-[760px] [perspective:1200px]">
+                <div class="absolute inset-0">
+                    <div class="absolute top-0 left-0 w-[280px] h-[380px] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-black/10"
+                        data-speed="12"
+                        style="will-change: transform; transform: translateY(0px);"
+                    >
+                        <img
+                            src="public/jam.webp"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+
+                    <div class="absolute top-24 right-0 w-[320px] h-[420px] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-black/20"
+                        data-speed="40"
+                        style="will-change: transform; transform: translateY(0px);"
+                    >
+                        <img
+                            src="public/dompet_hitam.webp"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+
+                    <div class="absolute top-[250px] left-10 w-[260px] h-[360px] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-black/20"
+                        data-speed="60"
+                        style="will-change: transform; transform: translateY(0px);"
+                    >
+                        <img
+                            src="public/dompet_coklat.webp"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+
+                    <div class="absolute top-[380px] left-[36%] w-[240px] h-[320px] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-black/20"
+                        data-speed="90"
+                        style="will-change: transform; transform: translateY(0px);"
+                    >
+                        <img
+                            src="public/clutch bag.webp"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="module">
+    const initMaterialParallax = () => {
+        const container = document.querySelector('#material .relative');
+        if (!container) return;
+
+        const layers = Array.from(container.querySelectorAll('[data-speed]'));
+        let ticking = false;
+
+        const updateParallax = () => {
+            const rect = container.getBoundingClientRect();
+            const offset = rect.top / window.innerHeight;
+
+            layers.forEach((layer) => {
+                const speed = Number(layer.dataset.speed) || 0;
+                layer.style.transform = `translateY(${offset * speed}px)`;
+            });
+
+            ticking = false;
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateParallax();
+    };
+
+    if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', initMaterialParallax);
+    } else {
+        initMaterialParallax();
+    }
+</script>

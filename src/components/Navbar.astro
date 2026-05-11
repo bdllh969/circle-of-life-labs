@@ -1,0 +1,54 @@
+---
+const links = [
+    { label: "Material", href: "#material" },
+    { label: "Products", href: "#products" },
+    { label: "Impact", href: "#impact" },
+    { label: "Stories", href: "#stories" },
+    { label: "FAQ", href: "#faq" },
+    { label: "Contact", href: "#contact" },
+];
+---
+
+<header
+    class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-stone-950/70 backdrop-blur-xl"
+>
+    <div
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between"
+    >
+        <!-- LOGO -->
+        <a
+            href="#hero"
+            class="tracking-[0.3em] text-xs md:text-sm uppercase font-semibold hover:text-stone-300 transition duration-300"
+        >
+            COLLABS
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden md:flex items-center gap-8 text-sm text-stone-300">
+            {
+                links.map((link) => (
+                    <a
+                        href={link.href}
+                        class="hover:text-white transition duration-300"
+                    >
+                        {link.label}
+                    </a>
+                ))
+            }
+        </nav>
+
+        <!-- DESKTOP BUTTON -->
+        <button
+            class="hidden md:block px-5 py-2 rounded-full bg-white text-black text-sm font-medium hover:scale-105 transition duration-300"
+        >
+            Shop Collection
+        </button>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="md:hidden w-10 h-10 rounded-full border border-white/10 flex items-center justify-center"
+        >
+            ☰
+        </button>
+    </div>
+</header>
